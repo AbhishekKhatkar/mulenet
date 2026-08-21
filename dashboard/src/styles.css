@@ -1,0 +1,109 @@
+:root {
+  --bg: #0f1216;
+  --panel: #171b21;
+  --panel-2: #1e242c;
+  --line: #2a323c;
+  --text: #dfe5ec;
+  --muted: #8b98a8;
+  --accent: #5aa9e6;
+  --crit: #e5534b;
+  --high: #e08c3a;
+  --med: #d4b13c;
+  --ok: #4fa87a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+code, pre, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+.app { display: flex; flex-direction: column; height: 100vh; }
+
+header {
+  display: flex; align-items: baseline; gap: 16px;
+  padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--panel);
+}
+header h1 { font-size: 16px; margin: 0; letter-spacing: 0.4px; }
+header .sub { color: var(--muted); font-size: 12px; }
+header nav { margin-left: auto; display: flex; gap: 4px; }
+header nav button {
+  background: transparent; border: 1px solid transparent; color: var(--muted);
+  padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px;
+}
+header nav button:hover { color: var(--text); }
+header nav button.on { background: var(--panel-2); color: var(--text); border-color: var(--line); }
+
+main { flex: 1; overflow: auto; padding: 18px 20px; }
+
+.grid { display: grid; gap: 14px; }
+.grid.c2 { grid-template-columns: 1fr 1fr; }
+.grid.c3 { grid-template-columns: repeat(3, 1fr); }
+.grid.c4 { grid-template-columns: repeat(4, 1fr); }
+.split { display: grid; grid-template-columns: 380px 1fr; gap: 14px; align-items: start; }
+
+.card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 14px 16px;
+}
+.card h3 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.7px; color: var(--muted); font-weight: 600; }
+
+.stat .v { font-size: 26px; font-weight: 600; letter-spacing: -0.5px; }
+.stat .l { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; color: var(--muted); font-weight: 500; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  padding: 6px 8px; border-bottom: 1px solid var(--line);
+}
+td { padding: 6px 8px; border-bottom: 1px solid #20262e; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--panel-2); }
+tbody tr.sel { background: #223043; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 10px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.3px;
+}
+.b-CRITICAL { background: #3a1f1e; color: var(--crit); }
+.b-HIGH { background: #3a2b1a; color: var(--high); }
+.b-MEDIUM { background: #383219; color: var(--med); }
+.b-LOW { background: #1d2c25; color: var(--ok); }
+
+.bar { height: 5px; background: #232a33; border-radius: 3px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+
+pre.note {
+  background: #0c0f13; border: 1px solid var(--line); border-radius: 6px;
+  padding: 14px; font-size: 12px; line-height: 1.55; overflow: auto;
+  white-space: pre-wrap; color: #c8d2de; max-height: 520px;
+}
+
+#cy { height: 460px; background: #0c0f13; border: 1px solid var(--line); border-radius: 6px; }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+select, input {
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
+  border-radius: 6px; padding: 5px 8px; font-size: 13px;
+}
+button.act {
+  background: var(--accent); border: none; color: #06121c; font-weight: 600;
+  padding: 6px 12px; border-radius: 6px; cursor: pointer;
+}
+button.act:disabled { opacity: 0.4; cursor: default; }
+
+.muted { color: var(--muted); }
+.err { color: var(--crit); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; font-size: 12.5px; }
+.kv .k { color: var(--muted); }
+.kv .v { font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }

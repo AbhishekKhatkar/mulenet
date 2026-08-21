@@ -1,0 +1,21 @@
+# core
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14.0
+scipy>=1.11
+scikit-learn>=1.4
+imbalanced-learn>=0.12
+networkx>=3.2
+PyYAML>=6.0
+
+# model. cpu build is fine, nothing here needs a gpu at this scale:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+
+# api
+fastapi>=0.110
+uvicorn[standard]>=0.29
+
+# notebooks (optional)
+matplotlib>=3.8
+jupyter>=1.0

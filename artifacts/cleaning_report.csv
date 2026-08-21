@@ -1,0 +1,11 @@
+step,removed,remaining,note
+drop_missing_keys,821,546820,null txn_id / ts / account
+drop_unknown_account,821,545999,
+fix_negative_amount,2166,545999,2166 sign-flipped rows repaired
+impute_amount,0,545999,3258 imputed from channel median
+drop_below_floor,1088,544911,< 1.0 INR
+drop_bad_timestamp,1091,543820,future / pre-epoch rows
+drop_self_loop,0,543820,
+drop_exact_duplicate,4007,539813,same txn_id
+drop_near_duplicate,3936,535877,same pair+amount within 90s
+winsorise_tail,0,535877,"268 rows capped at 251,914"

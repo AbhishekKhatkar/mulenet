@@ -1,0 +1,74 @@
+simulation:
+  n_banks: 4
+  n_accounts: 15000
+  n_days: 90
+  seed: 7
+  merchant_ratio: 0.12
+  # mule rings to plant. keep the resulting mule share in the 2-3% band --
+  # higher than reality, low enough that the imbalance is still the hard part.
+  n_rings: 60
+  ring_size_min: 4
+  ring_size_max: 9
+  cross_bank_prob: 0.75
+  # how much garbage to mix into the raw dump so the cleaning stage has work
+  dirt:
+    duplicate_rate: 0.015
+    null_rate: 0.02
+    negative_amount_rate: 0.004
+    future_timestamp_rate: 0.002
+    bad_currency_rate: 0.01
+    orphan_rate: 0.003
+    penny_rate: 0.002
+
+cleaning:
+  amount_floor: 1.0
+  amount_cap_quantile: 0.9995
+  drop_self_loops: true
+  base_currency: INR
+  fx:
+    INR: 1.0
+    USD: 87.4
+    EUR: 94.1
+    AED: 23.8
+
+features:
+  window_hours: 24
+  night_start: 0
+  night_end: 5
+  round_amount_mod: 500
+
+preprocess:
+  test_size: 0.25
+  val_size: 0.15
+  scaler: robust          # robust | standard
+  variance_threshold: 0.0
+  corr_threshold: 0.95
+  resample: smote         # smote | undersample | none
+  seed: 7
+
+model:
+  hidden_dim: 64
+  embed_dim: 32
+  n_layers: 2
+  dropout: 0.2
+  lr: 0.005
+  weight_decay: 0.0001
+  epochs: 120
+  neg_ratio: 1.0
+
+federated:
+  rounds: 25
+  local_epochs: 3
+  clients: 4
+  dp_noise_std: 0.0        # set > 0 to enable differential privacy on weight updates
+  clip_norm: 5.0
+
+scoring:
+  alpha_recon: 0.6         # weight on graph reconstruction error
+  alpha_feature: 0.4       # weight on feature-space anomaly
+  alert_budget: 0.05       # top 5% of accounts get reviewed
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  artifacts: artifacts

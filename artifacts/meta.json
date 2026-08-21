@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-08-20 18:31:09",
+  "runtime_sec": 241.8,
+  "banks": [
+    "HDFC",
+    "ICIC",
+    "PYTM",
+    "SBIN"
+  ],
+  "n_accounts": 15000,
+  "n_edges": 477272,
+  "n_features": 50,
+  "n_transactions": 535877,
+  "mule_rate": 0.0268,
+  "alert_budget": 0.05,
+  "prior": 0.02548148148148148,
+  "seeds": {
+    "n_seed_positive": 172,
+    "n_reliable_negative": 8226,
+    "n_unlabelled": 6602,
+    "seed_rate": 0.011466666666666667
+  },
+  "ring_recall": {
+    "rings": 60,
+    "rings_hit": 60,
+    "ring_recall": 1.0,
+    "mean_ring_coverage": 0.8776190476190476
+  },
+  "cleaning": {
+    "rows_in": 547641,
+    "rows_out": 535877
+  },
+  "dp_noise_std": 0.0,
+  "records_exchanged": 0,
+  "headline": {
+    "siloed": 0.8756218905472637,
+    "federated": 0.8756218905472637,
+    "centralised": 0.8706467661691543
+  }
+}
